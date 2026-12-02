@@ -193,6 +193,8 @@ enum PixelFormat {
     Rgba32f,
     Depth,
     Depth_stencil,
+    Depth16,
+    Depth32f,
     Bc1_rgba,
     Bc2_rgba,
     Bc3_rgba,
