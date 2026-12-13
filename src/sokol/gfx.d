@@ -3205,7 +3205,6 @@ enum LogItem {
     Validate_au_pipeline_valid,
     Validate_au_pipeline_shader_alive,
     Validate_au_pipeline_shader_valid,
-    Validate_au_no_uniformblock_at_slot,
     Validate_au_size,
     Validate_draw_renderpass_expected,
     Validate_draw_baseelement_ge_zero,
