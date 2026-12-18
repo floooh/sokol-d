@@ -38,7 +38,9 @@ extern(C) struct Desc {
     sg.PixelFormat depth_format = sg.PixelFormat.Default;
     int sample_count = 0;
     const(char)* ini_filename = null;
+    float touch_extra_padding = 0.0f;
     bool no_default_font = false;
+    bool disable_touch_extra_padding = false;
     bool disable_paste_override = false;
     bool disable_set_mouse_cursor = false;
     bool disable_windows_resize_from_edges = false;
