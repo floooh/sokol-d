@@ -1034,6 +1034,13 @@ void run(scope ref Desc desc) @trusted @nogc nothrow pure {
     sapp_run(&desc);
 }
 /++
++ return platform specific window handle (see Sapp_win32_get_window() etc...)
++/
+extern(C) const(void)* sapp_get_platform_window() @system @nogc nothrow pure;
+const(void)* getPlatformWindow() @trusted @nogc nothrow pure {
+    return sapp_get_platform_window();
+}
+/++
 + EGL: get EGLDisplay object
 +/
 extern(C) const(void)* sapp_egl_get_display() @system @nogc nothrow pure;
