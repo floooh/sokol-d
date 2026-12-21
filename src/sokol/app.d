@@ -658,6 +658,9 @@ extern(C) struct MetalDesc {
 extern(C) struct AndroidDesc {
     extern(C) bool function(const(void)*) native_event_cb = null;
 }
+extern(C) struct X11Desc {
+    extern(C) bool function(const(void)*) native_event_cb = null;
+}
 extern(C) struct Desc {
     extern(C) void function() init_cb = null;
     extern(C) void function() frame_cb = null;
@@ -694,6 +697,7 @@ extern(C) struct Desc {
     Html5Desc html5 = {};
     IosDesc ios = {};
     AndroidDesc android = {};
+    X11Desc x11 = {};
 }
 /++
 + HTML5 specific: request and response structs for
