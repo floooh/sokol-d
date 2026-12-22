@@ -11,7 +11,6 @@ module sokol.fetch;
 enum LogItem {
     Ok,
     Malloc_failed,
-    File_path_utf8_decoding_failed,
     Send_queue_full,
     Request_channel_index_too_big,
     Request_path_is_null,
@@ -59,12 +58,19 @@ extern(C) struct Allocator {
     void* user_data = null;
 }
 /++
++ Android specific configuration
++/
+extern(C) struct AndroidDesc {
+    const(void)* asset_manager = null;
+}
+/++
 + configuration values for sfetch_setup()
 +/
 extern(C) struct Desc {
     uint max_requests = 0;
     uint num_channels = 0;
     uint num_lanes = 0;
+    AndroidDesc android = {};
     Allocator allocator = {};
     Logger logger = {};
 }

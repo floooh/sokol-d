@@ -439,6 +439,8 @@ enum LogItem {
     Android_native_activity_create_success,
     Android_choreographer_enabled,
     Android_choreographer_unavailable,
+    Android_egl_no_msaa_configs,
+    Android_egl_no_configs,
     Wgpu_device_lost,
     Wgpu_device_log,
     Wgpu_device_uncaptured_error,
@@ -1155,4 +1157,11 @@ const(void)* androidGetNativeActivity() @trusted @nogc nothrow pure {
 extern(C) const(void)* sapp_android_get_native_window() @system @nogc nothrow pure;
 const(void)* androidGetNativeWindow() @trusted @nogc nothrow pure {
     return sapp_android_get_native_window();
+}
+/++
++ Android: get AAssetManager handle of the native activity
++/
+extern(C) const(void)* sapp_android_get_asset_manager() @system @nogc nothrow pure;
+const(void)* androidGetAssetManager() @trusted @nogc nothrow pure {
+    return sapp_android_get_asset_manager();
 }
