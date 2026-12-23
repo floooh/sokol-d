@@ -479,6 +479,8 @@ enum LogItem {
     Vulkan_swapchain_bind_image_memory_failed,
     Vulkan_acquire_next_image_failed,
     Vulkan_queue_present_failed,
+    Vulkan_wait_for_fence_failed,
+    Vulkan_frame_done_submit_failed,
     Image_data_size_mismatch,
     Dropped_file_path_too_long,
     Clipboard_string_too_big,
