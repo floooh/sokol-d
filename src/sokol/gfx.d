@@ -2384,6 +2384,8 @@ extern(C) struct TraceHooks {
     extern(C) void function(Pipeline, void*) apply_pipeline = null;
     extern(C) void function(const Bindings*, void*) apply_bindings = null;
     extern(C) void function(int, const Range*, void*) apply_uniforms = null;
+    extern(C) void function(ubyte, void*) apply_stencil_ref = null;
+    extern(C) void function(Color, void*) apply_blend_color = null;
     extern(C) void function(int, int, int, void*) draw = null;
     extern(C) void function(int, int, int, int, int, void*) draw_ex = null;
     extern(C) void function(Buffer, int, void*) draw_indirect = null;
@@ -2661,6 +2663,8 @@ extern(C) struct FrameStats {
     uint num_apply_viewport = 0;
     uint num_apply_scissor_rect = 0;
     uint num_apply_pipeline = 0;
+    uint num_apply_stencil_ref = 0;
+    uint num_apply_blend_color = 0;
     uint num_apply_bindings = 0;
     uint num_apply_uniforms = 0;
     uint num_draw = 0;
@@ -3206,6 +3210,12 @@ enum LogItem {
     Validate_au_pipeline_shader_alive,
     Validate_au_pipeline_shader_valid,
     Validate_au_size,
+    Validate_asref_renderpass_expected,
+    Validate_asref_no_pipeline,
+    Validate_asref_pipeline_alive,
+    Validate_abc_renderpass_expected,
+    Validate_abc_no_pipeline,
+    Validate_abc_pipeline_alive,
     Validate_draw_renderpass_expected,
     Validate_draw_baseelement_ge_zero,
     Validate_draw_numelements_ge_zero,
@@ -3713,6 +3723,14 @@ void applyBindings(scope ref Bindings bindings) @trusted @nogc nothrow pure {
 extern(C) void sg_apply_uniforms(uint ub_slot, const Range* data) @system @nogc nothrow pure;
 void applyUniforms(uint ub_slot, scope ref Range data) @trusted @nogc nothrow pure {
     sg_apply_uniforms(ub_slot, &data);
+}
+extern(C) void sg_apply_stencil_ref(ubyte sref) @system @nogc nothrow pure;
+void applyStencilRef(ubyte sref) @trusted @nogc nothrow pure {
+    sg_apply_stencil_ref(sref);
+}
+extern(C) void sg_apply_blend_color(Color color) @system @nogc nothrow pure;
+void applyBlendColor(Color color) @trusted @nogc nothrow pure {
+    sg_apply_blend_color(color);
 }
 extern(C) void sg_draw(uint base_element, uint num_elements, uint num_instances) @system @nogc nothrow pure;
 void draw(uint base_element, uint num_elements, uint num_instances) @trusted @nogc nothrow pure {

@@ -195,6 +195,20 @@ void applyUniforms(Cmdbuf cb, int ub_slot, scope ref sg.Range data) @trusted @no
     scb_apply_uniforms(cb, ub_slot, &data);
 }
 /++
++ record apply stencil-ref command
++/
+extern(C) void scb_apply_stencil_ref(Cmdbuf cb, ubyte sref) @system @nogc nothrow pure;
+void applyStencilRef(Cmdbuf cb, ubyte sref) @trusted @nogc nothrow pure {
+    scb_apply_stencil_ref(cb, sref);
+}
+/++
++ record apply blend-color command
++/
+extern(C) void scb_apply_blend_color(Cmdbuf cb, sg.Color color) @system @nogc nothrow pure;
+void applyBlendColor(Cmdbuf cb, sg.Color color) @trusted @nogc nothrow pure {
+    scb_apply_blend_color(cb, color);
+}
+/++
 + record draw command
 +/
 extern(C) void scb_draw(Cmdbuf cb, int base_element, int num_elements, int num_instances) @system @nogc nothrow pure;
