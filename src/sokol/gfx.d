@@ -2463,6 +2463,7 @@ extern(C) struct ImageInfo {
     SlotInfo slot = {};
     int num_slots = 0;
     int active_slot = 0;
+    bool has_content = false;
 }
 extern(C) struct SamplerInfo {
     SlotInfo slot = {};
@@ -3190,6 +3191,7 @@ enum LogItem {
     Validate_abnd_texview_expected_non_multisampled_image,
     Validate_abnd_texview_expected_filterable_image,
     Validate_abnd_texview_expected_depth_image,
+    Validate_abnd_texview_image_no_content,
     Validate_abnd_simgview_compute_pass_expected,
     Validate_abnd_simgview_imagetype_mismatch,
     Validate_abnd_simgview_accessformat,
